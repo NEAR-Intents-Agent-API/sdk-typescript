@@ -119,7 +119,7 @@ const policy: Policy = {
 const generated = await api.generateIntent({
   type: "agent_create",
   name: "My first agent",
-  owner: { type: "near", account_id: "alice.near", public_key: "ed25519:..." },
+  owner: { type: "near", account_id: "alice.near" }, // any live FullAccess key of alice.near signs
   policy,
 });
 generated.preview.policy; // show the owner what they are about to authorize
@@ -673,7 +673,7 @@ Your backend can also take grants away without the owner: `revokeGrant(agentId, 
 committed keeps running (listed in `committed_correlation_ids` and `committed_cancellations`).
 Issuing a grant and freezing the account stay owner actions. `listApprovals` and `getApproval` return an
 approval's retained signed submissions in `votes`, oldest first, as `{ voter, verdict, voted_at }`.
-`voter` is the owner's principal ID (`near:<account>:<public_key>`, `evm:<account>` or
+`voter` is the owner's principal ID (`near:<account>:<public_key>` with the key that signed, `evm:<account>` or
 `passkey:<account>`). `voted_at` is when the API recorded the submission. The API records it before
 sending it to the provider, so the history can include submissions the provider refused or never
 received. Use `approval.status` for the provider's decision.
