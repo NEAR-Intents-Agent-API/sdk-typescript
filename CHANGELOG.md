@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.8 (2026-12-03)
+
+Types regenerated from API main (be076018), which is what production runs (release 1.9.0).
+
+- A NEAR owner is its account, not one key: any live FullAccess key of the owner account signs every
+  owner action (create, grants, policy, freeze, archive/restore, votes, delete). `public_key` is now
+  optional in a `near` `OwnerWallet` and in `owner_account`; a `nep413` proof may carry the
+  `public_key` that signed. A function-call key is still refused (`owner_key_not_full_access`).
+- `below_min_amount_out` and `above_max_amount_in` refusals carry the fresh quote's figure in
+  `meta.quoted_min_amount_out` or `meta.quoted_amount_in`.
+
 ## 0.9.7 (2026-11-27)
 
 Partner grant revoke, passkey consent preimages and owner-signed single payouts for `sign-intent`
